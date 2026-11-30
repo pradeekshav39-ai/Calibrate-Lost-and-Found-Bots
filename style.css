@@ -1,0 +1,321 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #eee7ff, #f9e1f0, #dceaff);
+    color: #34234f;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    font-size: 27px;
+    color: #7139a8;
+}
+
+header p {
+    color: #75658b;
+    margin-top: 6px;
+}
+
+button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #9564dc, #c16bb8);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    margin: 5px;
+    box-shadow: 0 4px 10px #b69bd866;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #7846c0, #a94c9f);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.secondary {
+    background: #e2d5f5;
+    color: #59377f;
+    box-shadow: none;
+}
+
+.secondary:hover {
+    background: #d4c1ee;
+}
+
+.screen {
+    display: none;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid #e3d4f5;
+    box-shadow: 0 10px 35px #8f70b526;
+}
+
+.screen.active {
+    display: block;
+}
+
+.screen h2 {
+    color: #824bb5;
+    margin-bottom: 18px;
+}
+
+.screen p {
+    line-height: 1.6;
+}
+
+#welcomeScreen p {
+    margin-bottom: 20px;
+}
+
+#instructionsScreen ul {
+    text-align: left;
+    max-width: 550px;
+    margin: 20px auto;
+    line-height: 2;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.stats div {
+    background: #e9ddfa;
+    color: #56377e;
+    padding: 14px 8px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.game-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 25px #9274b51c;
+}
+
+.game-card h2 {
+    color: #824bb5;
+    margin-bottom: 10px;
+}
+
+#levelDescription {
+    color: #75658b;
+    margin-bottom: 20px;
+}
+
+.clue-box {
+    background: linear-gradient(135deg, #f0e8ff, #fceaf5);
+    border: 1px solid #c8a8eb;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.clue-box h3 {
+    color: #824bb5;
+    margin-bottom: 15px;
+}
+
+.clue {
+    font-size: 30px;
+    font-weight: bold;
+    color: #b34d91;
+    padding: 12px;
+    letter-spacing: 2px;
+}
+
+#clueInstruction {
+    color: #75658b;
+    margin-top: 8px;
+}
+
+.calibration-area {
+    background: #f5effd;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.calibration-area h3,
+.sorting-area h3 {
+    color: #824bb5;
+    margin-bottom: 18px;
+}
+
+.sensor-value {
+    background: #ffffff;
+    border: 2px solid #a77bd5;
+    border-radius: 50%;
+    width: 110px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px auto 20px;
+    box-shadow: 0 5px 15px #a77bd533;
+}
+
+.sensor-value span {
+    font-size: 35px;
+    font-weight: bold;
+    color: #824bb5;
+}
+
+input[type="range"] {
+    width: 85%;
+    accent-color: #985bd0;
+    cursor: pointer;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    width: 85%;
+    margin: 5px auto;
+    color: #75658b;
+}
+
+.adjust-buttons {
+    margin: 15px;
+}
+
+.adjust-buttons button {
+    width: 50px;
+    height: 45px;
+    font-size: 23px;
+    padding: 5px;
+}
+
+#checkCalibrationBtn {
+    display: block;
+    margin: 15px auto;
+}
+
+#calibrationFeedback,
+#sortingFeedback {
+    min-height: 25px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.sorting-area {
+    margin-top: 25px;
+    padding: 25px;
+    background: #f4eafa;
+    border-radius: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.object-card {
+    background: #ffffff;
+    border: 1px solid #e6d5f5;
+    border-radius: 15px;
+    padding: 20px;
+    max-width: 280px;
+    margin: 20px auto;
+}
+
+.object-emoji {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.object-card h3 {
+    color: #b34d91;
+}
+
+.box-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-width: 500px;
+    margin: auto;
+}
+
+.sortBtn {
+    width: 100%;
+    margin: 0;
+}
+
+.bottom-buttons {
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #75658b;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    header {
+        text-align: center;
+        justify-content: center;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .screen {
+        padding: 20px 12px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .game-card {
+        padding: 15px;
+    }
+
+    .clue {
+        font-size: 24px;
+    }
+
+    .box-buttons {
+        grid-template-columns: 1fr;
+    }
+}

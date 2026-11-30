@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calibrate Lost-and-Found Bots</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+
+        <header>
+            <div>
+                <h1>🤖 Calibrate Lost-and-Found Bots</h1>
+                <p>Help the bots find and sort lost objects!</p>
+            </div>
+            <button id="soundBtn">🔊 Sound On</button>
+        </header>
+
+        <section id="welcomeScreen" class="screen active">
+            <h2>Welcome, Robot Engineer!</h2>
+            <p>Your mission is to calibrate the lost-and-found bots and help them sort objects correctly.</p>
+            <button id="startBtn">Start Game</button>
+            <button id="instructionsBtn" class="secondary">How to Play</button>
+        </section>
+
+        <section id="instructionsScreen" class="screen">
+            <h2>📖 How to Play</h2>
+            <ul>
+                <li>Complete all 5 levels.</li>
+                <li>Read the mathematical clue carefully.</li>
+                <li>Calculate the answer yourself.</li>
+                <li>Adjust the calibration slider to your answer.</li>
+                <li>Click Check Calibration.</li>
+                <li>Sort the objects into the correct storage boxes.</li>
+                <li>Complete each level before the timer ends.</li>
+                <li>You have 3 lives. Incorrect answers reduce your lives.</li>
+            </ul>
+            <button id="backBtn">Back</button>
+        </section>
+
+        <section id="gameScreen" class="screen">
+
+            <div class="stats">
+                <div>Level: <span id="levelDisplay">1</span>/5</div>
+                <div>Score: <span id="scoreDisplay">0</span></div>
+                <div>Lives: <span id="livesDisplay">❤️❤️❤️</span></div>
+                <div>Time: <span id="timerDisplay">60</span>s</div>
+            </div>
+
+            <div class="game-card">
+                <h2 id="levelTitle">Level 1</h2>
+                <p id="levelDescription"></p>
+
+                <div class="clue-box">
+                    <h3>🧩 Solve the Calibration Clue</h3>
+                    <div id="clueText" class="clue"></div>
+                    <p id="clueInstruction">Calculate the result and set your sensor value.</p>
+                </div>
+
+                <div class="calibration-area">
+                    <h3>Sensor Calibration</h3>
+
+                    <div class="sensor-value">
+                        <span id="calibrationValue">50</span>
+                    </div>
+
+                    <input type="range" id="calibrationSlider"
+                           min="0" max="100" value="50">
+
+                    <div class="slider-labels">
+                        <span>0</span>
+                        <span>100</span>
+                    </div>
+
+                    <div class="adjust-buttons">
+                        <button id="minusBtn">−</button>
+                        <button id="plusBtn">+</button>
+                    </div>
+
+                    <button id="checkCalibrationBtn">Check Calibration</button>
+                    <p id="calibrationFeedback"></p>
+                </div>
+
+                <div id="sortingArea" class="sorting-area hidden">
+                    <h3>📦 Object Sorting Challenge</h3>
+                    <p>Choose the correct storage box for each object.</p>
+
+                    <div class="object-card">
+                        <div id="objectEmoji" class="object-emoji">📱</div>
+                        <h3 id="objectName">Object</h3>
+                        <p id="objectProgress"></p>
+                    </div>
+
+                    <div class="box-buttons">
+                        <button class="sortBtn" data-box="electronics">🔌 Electronics</button>
+                        <button class="sortBtn" data-box="clothing">👕 Clothing</button>
+                        <button class="sortBtn" data-box="books">📚 Books</button>
+                        <button class="sortBtn" data-box="other">📦 Others</button>
+                    </div>
+
+                    <p id="sortingFeedback"></p>
+                </div>
+
+                <div class="bottom-buttons">
+                    <button id="hintBtn" class="secondary">💡 Hint</button>
+                    <button id="pauseBtn" class="secondary">⏸ Pause</button>
+                    <button id="restartBtn" class="secondary">↻ Restart</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="pauseScreen" class="screen">
+            <h2>⏸ Game Paused</h2>
+            <p>Take your time. Your robot is waiting!</p>
+            <button id="resumeBtn">Resume</button>
+            <button id="pauseRestartBtn" class="secondary">Restart Game</button>
+        </section>
+
+        <section id="resultScreen" class="screen">
+            <h2 id="resultTitle">🎉 Congratulations!</h2>
+            <p id="resultMessage"></p>
+            <p>Your Score: <strong id="finalScore"></strong></p>
+            <button id="nextBtn">Next Level</button>
+            <button id="playAgainBtn" class="secondary">Play Again</button>
+        </section>
+
+        <footer>
+            <p>Calibrate • Discover • Sort • Succeed</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
