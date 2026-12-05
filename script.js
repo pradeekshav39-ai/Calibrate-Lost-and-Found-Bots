@@ -487,3 +487,20 @@ document.getElementById("soundBtn").addEventListener("click", () => {
 // INITIAL SCREEN
 
 showScreen("welcomeScreen");
+const progressBar = document.createElement("div");
+progressBar.id = "missionProgress";
+progressBar.style.cssText = "height:8px;background:#29395f;border-radius:10px;margin:15px 0;overflow:hidden";
+progressBar.innerHTML = '<div id="progressFill" style="height:100%;width:0%;background:#38d9f5;transition:width .3s"></div>';
+
+document.querySelector(".game-card").prepend(progressBar);
+
+function updateMissionProgress() {
+    document.getElementById("progressFill").style.width =
+        ((currentObject / levels[currentLevel].objects.length) * 100) + "%";
+}
+
+const originalShowObject = showObject;
+showObject = function () {
+    originalShowObject();
+    updateMissionProgress();
+};
