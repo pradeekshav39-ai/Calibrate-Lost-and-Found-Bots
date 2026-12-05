@@ -510,3 +510,9 @@ highScoreBox.style.cssText = "color:#38d9f5;margin:12px;font-weight:bold";
 highScoreBox.textContent = "🏆 Best Score: " + highScore;
 
 document.querySelector("#welcomeScreen .hero").appendChild(highScoreBox);
+const robotStatus = document.createElement("p");
+robotStatus.id = "robotStatus";
+robotStatus.textContent = "🤖 Robot Status: Ready";
+robotStatus.style.cssText = "color:#38d9f5;margin:15px;font-weight:bold";
+
+document.querySelector(".game-card").appendChild(robotStatus);
