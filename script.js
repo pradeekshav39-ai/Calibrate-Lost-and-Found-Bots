@@ -612,3 +612,15 @@ function showAchievement(message) {
 document.getElementById("startBtn").addEventListener("click", () => {
     showAchievement("Mission Started!");
 });
+const resultStyle = document.createElement("style");
+
+resultStyle.textContent = `
+#resultScreen.active h2 {
+    animation:resultGlow 1.2s infinite alternate;
+}
+@keyframes resultGlow {
+    from { text-shadow:0 0 5px #38d9f5; }
+    to { text-shadow:0 0 25px #a78bfa; }
+}`;
+
+document.head.appendChild(resultStyle);
