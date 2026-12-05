@@ -504,3 +504,9 @@ showObject = function () {
     originalShowObject();
     updateMissionProgress();
 };
+const highScoreBox = document.createElement("p");
+highScoreBox.id = "highScoreBox";
+highScoreBox.style.cssText = "color:#38d9f5;margin:12px;font-weight:bold";
+highScoreBox.textContent = "🏆 Best Score: " + highScore;
+
+document.querySelector("#welcomeScreen .hero").appendChild(highScoreBox);
