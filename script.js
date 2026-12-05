@@ -516,3 +516,12 @@ robotStatus.textContent = "🤖 Robot Status: Ready";
 robotStatus.style.cssText = "color:#38d9f5;margin:15px;font-weight:bold";
 
 document.querySelector(".game-card").appendChild(robotStatus);
+const botButton = document.createElement("button");
+botButton.id = "botButton";
+botButton.textContent = "🤖 Ask Robot";
+botButton.style.cssText = "position:fixed;bottom:20px;right:20px;z-index:10";
+document.body.appendChild(botButton);
+
+botButton.onclick = function () {
+    alert("Hello Engineer! 🤖 I am your Robot Assistant. Solve the clue and calibrate your sensor!");
+};
