@@ -552,3 +552,16 @@ updateStats = function () {
             : "🤖 Robot Status: Offline";
     }
 };
+const feedbackStyle = document.createElement("style");
+
+feedbackStyle.textContent = `
+#calibrationFeedback, #sortingFeedback {
+    transition: all .3s ease;
+    animation: feedbackPop .3s ease;
+}
+@keyframes feedbackPop {
+    from { transform:scale(.9); opacity:0; }
+    to { transform:scale(1); opacity:1; }
+}`;
+
+document.head.appendChild(feedbackStyle);
