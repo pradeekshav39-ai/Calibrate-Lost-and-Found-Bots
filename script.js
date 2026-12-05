@@ -700,3 +700,24 @@ completeLevel = function () {
         box.textContent = "🏆 Best Score: " + highScore;
     }
 };
+const mobileStyle = document.createElement("style");
+
+mobileStyle.textContent = `
+button {
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+}
+input[type="range"] {
+    min-height:30px;
+}
+@media(max-width:480px) {
+    button {
+        padding:13px 15px;
+        font-size:13px;
+    }
+    .stats div {
+        font-size:11px;
+    }
+}`;
+
+document.head.appendChild(mobileStyle);
