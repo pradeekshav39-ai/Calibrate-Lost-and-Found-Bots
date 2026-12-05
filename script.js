@@ -671,3 +671,16 @@ statistics.innerHTML = `
 `;
 
 document.querySelector("#welcomeScreen .hero").appendChild(statistics);
+document.querySelectorAll("button").forEach(button => {
+    button.setAttribute("aria-label", button.textContent.trim());
+});
+
+document.querySelectorAll("button").forEach(button => {
+    button.addEventListener("focus", () => {
+        button.style.outline = "2px solid #38d9f5";
+    });
+
+    button.addEventListener("blur", () => {
+        button.style.outline = "none";
+    });
+});
