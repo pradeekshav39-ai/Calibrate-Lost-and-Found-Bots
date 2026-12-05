@@ -525,3 +525,16 @@ document.body.appendChild(botButton);
 botButton.onclick = function () {
     alert("Hello Engineer! 🤖 I am your Robot Assistant. Solve the clue and calibrate your sensor!");
 };
+botButton.onclick = function () {
+    const choice = prompt(
+        "ROBOT ASSISTANT\n1. How to calibrate?\n2. How to sort objects?\n3. How to earn points?"
+    );
+
+    const answers = {
+        "1": "Solve the mathematical clue and adjust the slider.",
+        "2": "Select the correct category for each object.",
+        "3": "Correct calibration earns 20 points. Each correct object earns 10 points."
+    };
+
+    alert(answers[choice] || "Please select 1, 2 or 3.");
+};
