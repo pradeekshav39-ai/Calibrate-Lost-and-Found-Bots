@@ -721,3 +721,25 @@ input[type="range"] {
 }`;
 
 document.head.appendChild(mobileStyle);
+const polishStyle = document.createElement("style");
+
+polishStyle.textContent = `
+.game-card, .clue-box, .calibration-area,
+.sorting-area, .stats div {
+    transition:transform .25s, box-shadow .25s;
+}
+.stats div:hover {
+    transform:translateY(-3px);
+    box-shadow:0 5px 20px #38d9f533;
+}
+.sortBtn:hover {
+    border-color:#38d9f5;
+}
+.sensor-value {
+    transition:box-shadow .3s;
+}
+.sensor-value:hover {
+    box-shadow:0 0 35px #38d9f577;
+}`;
+
+document.head.appendChild(polishStyle);
