@@ -684,3 +684,19 @@ document.querySelectorAll("button").forEach(button => {
         button.style.outline = "none";
     });
 });
+const originalCompleteLevel = completeLevel;
+
+completeLevel = function () {
+    originalCompleteLevel();
+
+    if (score > highScore) {
+        highScore = score;
+        localStorage.setItem("robotHighScore", highScore);
+    }
+
+    const box = document.getElementById("highScoreBox");
+
+    if (box) {
+        box.textContent = "🏆 Best Score: " + highScore;
+    }
+};
