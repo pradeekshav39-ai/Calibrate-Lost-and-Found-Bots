@@ -652,3 +652,22 @@ sortButtons.forEach(button => {
         }, 650);
     });
 });
+const statistics = document.createElement("div");
+
+statistics.id = "gameStatistics";
+statistics.style.cssText = `
+    background:#172443;
+    padding:15px;
+    margin-top:15px;
+    border-radius:12px;
+    color:#38d9f5;
+`;
+
+statistics.innerHTML = `
+    <h3>📊 Mission Statistics</h3>
+    <p>Highest Score: ${highScore}</p>
+    <p>Total Levels: ${levels.length}</p>
+    <p>Objects Per Level: 3</p>
+`;
+
+document.querySelector("#welcomeScreen .hero").appendChild(statistics);
