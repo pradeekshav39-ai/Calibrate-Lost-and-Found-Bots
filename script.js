@@ -639,3 +639,16 @@ document.addEventListener("keydown", function (event) {
     calibrationSlider.value = calibration;
     calibrationValue.textContent = calibration;
 });
+let sortingLocked = false;
+
+sortButtons.forEach(button => {
+    button.addEventListener("click", function () {
+        if (sortingLocked) return;
+
+        sortingLocked = true;
+
+        setTimeout(() => {
+            sortingLocked = false;
+        }, 650);
+    });
+});
