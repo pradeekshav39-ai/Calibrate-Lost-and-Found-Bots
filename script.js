@@ -565,3 +565,24 @@ feedbackStyle.textContent = `
 }`;
 
 document.head.appendChild(feedbackStyle);
+const timerWarning = document.createElement("style");
+
+timerWarning.textContent = `
+#timerDisplay.danger {
+    color:#ff5555;
+    animation:timerPulse .7s infinite alternate;
+}
+@keyframes timerPulse {
+    from { opacity:1; }
+    to { opacity:.4; }
+}`;
+
+document.head.appendChild(timerWarning);
+
+const originalTimerUpdate = updateStats;
+
+updateStats = function () {
+    originalTimerUpdate();
+
+    timerDisplay.classList.toggle("danger", timeLeft <= 10);
+};
