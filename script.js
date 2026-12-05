@@ -538,3 +538,17 @@ botButton.onclick = function () {
 
     alert(answers[choice] || "Please select 1, 2 or 3.");
 };
+const oldUpdateStats = updateStats;
+
+updateStats = function () {
+    oldUpdateStats();
+
+    const status = document.getElementById("robotStatus");
+
+    if (status) {
+        status.textContent =
+            lives > 0
+            ? "🤖 Robot Status: " + (calibrationDone ? "Sorting Objects" : "Waiting for Calibration")
+            : "🤖 Robot Status: Offline";
+    }
+};
