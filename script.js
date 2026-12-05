@@ -624,3 +624,18 @@ resultStyle.textContent = `
 }`;
 
 document.head.appendChild(resultStyle);
+document.addEventListener("keydown", function (event) {
+    if (!document.getElementById("gameScreen").classList.contains("active")) return;
+    if (paused || calibrationDone) return;
+
+    if (event.key === "ArrowRight") {
+        calibration = Math.min(100, calibration + 1);
+    }
+
+    if (event.key === "ArrowLeft") {
+        calibration = Math.max(0, calibration - 1);
+    }
+
+    calibrationSlider.value = calibration;
+    calibrationValue.textContent = calibration;
+});
