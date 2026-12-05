@@ -586,3 +586,29 @@ updateStats = function () {
 
     timerDisplay.classList.toggle("danger", timeLeft <= 10);
 };
+function showAchievement(message) {
+    const notification = document.createElement("div");
+
+    notification.textContent = "🏆 " + message;
+
+    notification.style.cssText = `
+        position:fixed;
+        top:20px;
+        left:50%;
+        transform:translateX(-50%);
+        background:#26385e;
+        color:white;
+        padding:15px 25px;
+        border:1px solid #38d9f5;
+        border-radius:12px;
+        z-index:1000;
+    `;
+
+    document.body.appendChild(notification);
+
+    setTimeout(() => notification.remove(), 2500);
+}
+
+document.getElementById("startBtn").addEventListener("click", () => {
+    showAchievement("Mission Started!");
+});
